@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spectrum - Color Vision Calibrator</title>
+  <meta name="description" content="Test your color vision with Ishihara plates and calibrate your monitor settings for optimal color perception." />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- Welcome Screen -->
+    <section id="welcome-screen" class="screen active">
+      <div class="glass-card">
+        <h1>Welcome to Spectrum</h1>
+        <p class="subtitle">An advanced color vision tester &amp; calibrator</p>
+        <p class="description">
+          First we'll set up your monitor's brightness and contrast, then test your color perception using 35 dynamic Ishihara plates — and finally guide you step-by-step through calibrating your display for the full spectrum of color.
+        </p>
+        <button id="btn-start" class="btn primary-btn">Begin Setup</button>
+      </div>
+    </section>
+
+    <!-- Monitor Setup Screen (Brightness & Contrast) -->
+    <section id="setup-screen" class="screen hidden">
+      <div class="glass-card">
+        <div class="step-badge">Setup <span id="setup-step-num">1</span> / 3</div>
+        <h2 id="setup-title">Black Level Test</h2>
+        <p class="subtitle" id="setup-subtitle">Checking your brightness...</p>
+        <p class="description" id="setup-desc">Look at the pattern below. Can you clearly see the number inside?</p>
+
+        <div class="canvas-container">
+          <div class="loader" id="setup-loader">Generating Pattern...</div>
+          <canvas id="setup-canvas" width="300" height="300"></canvas>
+        </div>
+
+        <div id="setup-hint-box" class="hint-box hidden">
+          <span id="setup-hint-text"></span>
+        </div>
+
+        <div class="setup-actions">
+          <button id="btn-setup-yes" class="btn primary-btn">✓ Yes, I can see it clearly</button>
+          <button id="btn-setup-no" class="btn secondary-btn">✗ No, I cannot see it</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test Screen -->
+    <section id="test-screen" class="screen hidden">
+      <div class="glass-card">
+        <h2>Vision Diagnosis</h2>
+        <div class="progress-bar">
+          <div class="progress-fill" id="test-progress"></div>
+        </div>
+        <p class="plate-counter" id="plate-counter">Plate 1 of 35</p>
+        <p class="instruction">What number do you see in the circle below? Type '0' if you can't see one.</p>
+
+        <div class="canvas-container" id="test-canvas-wrap">
+          <svg class="progress-ring-svg" viewBox="0 0 312 312" aria-hidden="true">
+            <circle class="ring-track" cx="156" cy="156" r="150"/>
+            <circle class="ring-fill" id="progress-ring" cx="156" cy="156" r="150"/>
+          </svg>
+          <div class="loader" id="test-loader">Generating Pattern...</div>
+          <canvas id="test-canvas" width="300" height="300"></canvas>
+        </div>
+
+        <form id="test-form" class="input-group">
+          <input type="number" id="test-input" placeholder="Enter number..." autocomplete="off" min="0" max="99" />
+          <button type="submit" class="btn primary-btn">Next →</button>
+        </form>
+        <button id="btn-skip" class="btn skip-btn">Skip plate (<span id="skip-count">3</span> left)</button>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="result-screen" class="screen hidden">
+      <div class="glass-card result-card">
+        <h2>Diagnosis Complete</h2>
+        <h3 id="diagnosis-title" class="highlight-text">Analyzing...</h3>
+        <p id="diagnosis-desc" class="description">Based on your responses, we've analyzed your color perception.</p>
+
+        <!-- Severity breakdown table -->
+        <div id="severity-table" class="severity-table"></div>
+
+        <div class="actions">
+          <button id="btn-calibrate" class="btn primary-btn pulse-glow">Begin Calibration</button>
+          <button id="btn-infinite" class="btn secondary-btn hidden">∞ Infinite Mode</button>
+        </div>
+        <button id="btn-export" class="btn export-btn">⬇ Download Report</button>
+      </div>
+    </section>
+
+    <!-- Calibration Screen -->
+    <section id="calibration-screen" class="screen hidden">
+      <div class="glass-card large-card">
+        <div class="layout-split">
+          <div class="calibration-content">
+            <h2>Hardware Calibration</h2>
+            <p id="calib-instruction" class="description instruction-box">
+              Adjust your monitor settings now.
+            </p>
+
+            <!-- Collapsible steps on mobile -->
+            <details class="steps-details" open>
+              <summary class="steps-summary">Adjustment Steps</summary>
+              <ul class="steps-list" id="calib-steps"></ul>
+            </details>
+
+            <form id="calib-form" class="input-group">
+              <input type="number" id="calib-input" placeholder="Number you see now..." autocomplete="off" min="0" max="99"/>
+              <button type="submit" class="btn primary-btn">Check</button>
+            </form>
+            <p id="calib-error" class="error-msg hidden"></p>
+            <button id="btn-stop-infinite" class="btn stop-btn hidden">■ Stop Infinite Mode</button>
+          </div>
+          <div class="canvas-container canvas-large">
+            <div class="loader" id="calib-loader">Generating Pattern...</div>
+            <canvas id="calibration-canvas" width="400" height="400"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Screen -->
+    <section id="success-screen" class="screen hidden">
+      <div class="glass-card">
+        <div class="success-icon">🎉</div>
+        <h2>Calibration Complete!</h2>
+        <p class="description">
+          You've successfully calibrated your display settings. Your monitor is now optimised for your color vision profile.
+        </p>
+        <p class="description">
+          Feel free to re-run the test anytime to verify your improvements.
+        </p>
+        <div class="actions">
+          <button id="btn-restart" class="btn primary-btn">Restart Test</button>
+          <button id="btn-export-success" class="btn secondary-btn">⬇ Download Report</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

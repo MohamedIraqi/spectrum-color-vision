@@ -1,0 +1,14 @@
+# Ignore OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore editor folders
+.vscode/
+.idea/
+
+# Ignore node modules if you ever add a build step
+node_modules/
+
+# Ignore serve/npx cache
+.cache/
